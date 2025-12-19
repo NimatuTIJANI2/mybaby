@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    
+    }
+
+    body {
+      background: white;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      align-items: center;
+      height: 100vh;
+        background-image: url('nu.png');
+        opacity: 0.9;
+    backdrop-filter: blur(9px);
+        
+    }
+
+    .auth-box {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter:blur(15px);
+      width: 320px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition:0.3s ease;
+    }
+
+    .auth-box h2 {
+      margin-bottom: 15px;
+      color: #3235ee;
+    }
+
+    .auth-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 12px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      border: none;
+      outline:none;
+      
+    }
+
+    .auth-box button {
+      width: 100%;
+      padding: 10px;
+      background: #1d24c9;
+      transform: scale(1.03);
+      transition: 0.2s;
+      border: none;
+      color: #fff;
+      border-radius: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .auth-box p {
+      margin-top: 10px;
+      color: #3235ee;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+    <div class="auth-box">
+    <h2 id="title">Login</h2>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button id="authBtn">Login</button>
+
+    <p id="toggleForm">Don’t have an account? Sign Up</p>
+  </div>
+
+
+  
+   <script>
+
+const title = document.getElementById("title");
+const authBtn = document.getElementById("authBtn");
+const toggleForm = document.getElementById("toggleForm");
+
+authBtn.onclick = login;
+
+toggleForm.onclick = function () {
+  if (title.textContent === "Login") {
+    title.textContent = "Sign Up";
+    authBtn.textContent = "Create Account";
+    authBtn.onclick = signUp;  
+    toggleForm.textContent = "Already have an account? Login";
+  } else {
+    title.textContent = "Login";
+    authBtn.textContent = "Login";
+    authBtn.onclick = login;   
+    toggleForm.textContent = "Don’t have an account? Sign Up";
+  }
+}
+
+function signUp() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  localStorage.setItem('savedEmail', email);
+  localStorage.setItem('savedPassword', password);
+
+  alert('Account Created Successfully!');
+}
+
+function login() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  const savedEmail = localStorage.getItem('savedEmail');
+  const savedPassword = localStorage.getItem('savedPassword');
+
+  if (email === savedEmail && password === savedPassword) {
+    alert('Login Successfully');
+    window.location.href = "main1.html";
+  } else {
+    alert('Incorrect Email Or Password');
+  }
+}
+
+</script>
+
+</body>
+</html>

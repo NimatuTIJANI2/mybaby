@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+           font-family: Arial, Helvetica, sans-serif;
+           background-color: azure; 
+        }
+        .whole{
+              width: 100vw;
+    height: 100vh;
+    background: linear-gradient(to bottom, #0b0f29, #0963bd);
+    position: relative;
+    overflow: hidden;
+          padding: 0;
+          margin: 0;
+        }
+        .min{
+            height: 50vh;
+            width: 50vw;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            justify-items: center;
+            justify-self: center;
+            filter:brightness(50%);
+        }
+        .history{
+            justify-content: center;
+            justify-self: center;
+            margin: 0;
+            padding: 10px;
+        }
+       
+   .history h1 {
+        font-size: 30px;
+        color: rgb(222, 207, 207);
+       
+        justify-self: center;
+        justify-items: center;
+        animation: 
+            bounce 2s infinite ease-in-out,
+            glow 1.5s infinite alternate;
+    }
+
+    @keyframes bounce {
+        0%   { transform: translateY(0); }
+        25%  { transform: translateY(-40px); }
+        50%  { transform: translateY(0); }
+        75%  { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+
+    @keyframes glow {
+        0% {
+            text-shadow: 0 0 5px #fff, 0 0 10px rgb(140, 0, 255), 0 0 20px rgb(0, 191, 255), 0 0 40px #00f;
+        }
+        50% {
+            text-shadow: 0 0 10px #fff, 0 0 20px rgb(187, 0, 255), 0 0 30px rgb(0, 140, 255), 0 0 60px #00f;
+        }
+        100% {
+            text-shadow: 0 0 5px #fff, 0 0 10px rgb(255, 255, 255), 0 0 20px rgb(0, 162, 255), 0 0 40px #00f;
+        }
+    }
+    
+    .history p {
+        display: inline-block;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        font-size: 50px;
+        color:white;
+        margin-top: 20px;
+        animation: bounce 2s infinite ease-in-out;
+        opacity: 0.5;
+    }
+
+    .top{
+        justify-content: center;
+        text-align: center;
+        
+    }
+    .top a {
+    color:white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    text-decoration: none;
+    font-style: bold;
+    padding: 10px 25px;
+    margin: 10px;
+    transition: 0.3s;
+    border-radius: 30px;
+    border: 2px solid white;
+}
+
+.top a:hover{
+    background: white;
+    color:#0b0f29;
+}
+
+    </style>
+</head>
+<body>
+     <div class="whole">
+    <div class="history">
+        <h1>Welcome to</h1>
+        <p>Assadullah Technology Trends</p>
+         <div class="top">
+        <a href="login.html">login</a>
+    </div>
+    </div>
+    <div class="min">
+        <img src="mu.png" alt="headphone">
+        <img src="my.png" alt="earpiece">
+        <img src="nu.png" alt="phones">
+    </div>
+   
+   </div> 
+  
+</body>
+</html>

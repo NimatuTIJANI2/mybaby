@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="user.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="body">
+      <div class="carry">
+         <div class="back">
+               <h3>Assadullah Technology Trends</h3>
+         <div class="search-box">
+                 <input type="text" id="search" placeholder="" >
+                 <label for="search">Search trends...</label>
+                 <i class="search-icon">🔍</i>
+                 <ul id="suggestions" class="suggestions"></ul>
+               </div>
+               </div>
+
+    <div class="me">
+            <a href="main1.html" class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+         </a>
+
+         
+    <a href="orders.html" class="nav-item">
+        <i class="fa-solid fa-box"></i>
+        <span>Orders</span>
+    </a>
+
+    <a href="login.html" class="nav-item">
+        <i class="fa-solid fa-user"></i>
+        <span>Account</span>
+    </a>
+
+    <div class="nav-item cart-icon" id="open-cart">
+        <a href="user.html"></a>
+        <i class="fa-solid fa-cart-shopping"></i>
+         <span id="cart-count">0</span>
+     </div>
+     <span class="badge">-20%</span>
+     <span class="stock">In stock</span>
+
+     </div>
+    </div>
+
+            <div class="whole" id="product-list"></div>
+            <div id="cart-panel" class="cart-panel">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <h3>Total: ₦<span id="total-price">0</span></h3>
+    <button id="checkout-btn" class="close-btn">Pay Now</button>
+    <button id="close-cart" class="close-btn">Close</button>
+</div>
+
+        
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+    const products = [
+  {
+    id: 1,
+    name: "iPhone 16 Pro Max",
+    price: 250000,
+    oldPrice: 290000,
+    img: "nu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+  {
+    id: 2,
+    name: "samsung Galary S25",
+    price: 220000,
+    oldPrice: 250000,
+    img: "my.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+  {
+    id: 3,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+  {
+    id: 4,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+  {
+    id: 5,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 6,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 7,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 8,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 9,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 10,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 11,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 12,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 13,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 14,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 15,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 16,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 17,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 18,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+    {
+    id: 19,
+    name: "GooglePixel 12",
+    price: 200000,
+    oldPrice: 230000,
+    img: "mu.png",
+    rating: 4.5,
+    sold: 200,
+    discount: "-15%",
+    delivery: "Delivery in 1–3 days"
+  },
+];
+const productList = document.getElementById("product-list");
+products.forEach(product => {
+  const card = document.createElement("div");
+  card.className = "rapper";
+  card.dataset.name = product.name;
+  card.dataset.price = product.price;
+  card.dataset.img = product.img;
+
+  card.innerHTML = `
+    <div class="img-wrap">
+        <span class="discount">${product.discount}</span>
+        <img src="${product.img}" alt="${product.name}">
+    </div>
+
+    <div class="info">
+        <p class="title">${product.name}</p>
+        <div class="rating-row">
+            ⭐ ${product.rating}
+            <small>(${product.sold}+)</small>
+        </div>
+        <p class="price">₦${product.price.toLocaleString()}</p>
+        <p class="old-price">₦${product.oldPrice.toLocaleString()}</p>
+        <p class="delivery">🚚 ${product.delivery}</p>
+        <button class="cart-btn">Add to cart</button>
+    </div>
+  `;
+
+
+  card.addEventListener('mouseover', () => {
+    card.style.transform = "scale(1.05)";
+    card.style.boxShadow = "0 5px 15px rgba(0,0,0,0.3)";
+    card.style.transition = "0.3s";
+  });
+  card.addEventListener('mouseout', () => {
+    card.style.transform = "scale(1)";
+    card.style.boxShadow = "0 3px 8px rgba(97, 222, 239, 0.4)";
+  });
+
+  productList.appendChild(card);
+});
+
+const ratings = document.querySelectorAll('.rating span');
+ratings.forEach(star => {
+    star.addEventListener('click', function() {
+        const rating = this.getAttribute("data-star");
+        ratings.forEach(s => s.classList.remove('active'));
+        ratings.forEach(s => {
+            if (s.getAttribute("data-star") <= rating) s.classList.add('active');
+        });
+    });
+});
+
+
+
+function removeItem(index) {
+    if (cart[index].qty > 1) {
+        cart[index].qty -= 1;  
+    } else {
+        cart.splice(index, 1);
+    }
+    saveCart();
+}
+
+
+const searchInput = document.getElementById("search");
+const suggestions = document.getElementById("suggestions");
+const productCards = Array.from(document.querySelectorAll(".rapper"));
+const productNames = productCards.map(p => p.dataset.name);
+
+searchInput.addEventListener("input", function() {
+    const value = this.value.toLowerCase();
+
+ 
+    productCards.forEach(p => {
+        p.style.display = p.dataset.name.toLowerCase().includes(value) ? "block" : "none";
+    });
+
+  
+    suggestions.innerHTML = "";
+    if (!value) {
+        suggestions.style.display = "none";
+        return;
+    }
+
+    const filteredNames = productNames.filter(name => name.toLowerCase().includes(value));
+    filteredNames.forEach(name => {
+        const li = document.createElement("li");
+        li.innerHTML = name.replace(new RegExp(value, 'gi'), match => `<b>${match}</b>`);
+        li.addEventListener("click", () => {
+            searchInput.value = name;
+            suggestions.style.display = "none";
+            productCards.forEach(p => {
+                p.style.display = p.dataset.name === name ? "block" : "none";
+            });
+        });
+        suggestions.appendChild(li);
+    });
+    suggestions.style.display = filteredNames.length ? "block" : "none";
+});
+
+document.addEventListener("click", e => {
+    if (!e.target.closest(".search-box")) suggestions.style.display = "none";
+});
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const cartCount = document.getElementById("cart-count");
+const cartItems = document.getElementById("cart-items");
+const totalPrice = document.getElementById("total-price");
+
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    cartCount.textContent = count;
+}
+
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    displayCartItems();
+}
+
+function displayCartItems() {
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+          const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+            <img src="${item.img}">
+            <div>
+                <p>${item.name}</p>
+                <small>₦${item.price.toLocaleString()} × ${item.qty}</small>
+                <h4>₦${itemTotal.toLocaleString()}</h4>
+            </div>
+            <button class="remove-btn">X</button>
+        `;
+
+
+        div.querySelector(".remove-btn").addEventListener("click", () => {
+            removeItem(index);
+        });
+
+        cartItems.appendChild(div);
+    });
+
+    totalPrice.textContent = total.toLocaleString();
+}
+   function addToCart(product) {
+    const existingItem = cart.find(item => item.name === product.name);
+
+    if (existingItem) {
+        existingItem.qty += 1;
+    } else {
+        cart.push({ ...product, qty: 1 });
+    }
+
+    saveCart();
+    showToast(`${product.name} added to cart`);
+}
+function removeItem(index) {
+    if (cart[index].qty > 1) {
+        cart[index].qty -= 1;
+    } else {
+        cart.splice(index, 1);
+    }
+    saveCart();
+}
+function showToast(msg) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.remove(), 2000);
+}
+
+document.addEventListener("click", function(e) {
+    if (e.target.classList.contains("cart-btn")) {
+        const card = e.target.closest(".rapper");
+
+        
+        const product = {
+            name: card.dataset.name,
+            price: Number(card.dataset.price),
+            img: card.dataset.img
+        };
+
+        addToCart(product);
+    }
+});
+displayCartItems();
+updateCartCount();
+
+function showToast(msg) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.remove(), 2500);
+}
+
+const cartPanel = document.getElementById("cart-panel");
+document.getElementById("open-cart").onclick = () => cartPanel.classList.add("open");
+document.getElementById("close-cart").onclick = () => cartPanel.classList.remove("open");
+
+displayCartItems();
+updateCartCount();
+
+document.getElementById("checkout-btn").addEventListener("click", payWithPaystack);
+
+function payWithPaystack() {
+    if (cart.length === 0) {
+        alert("Your cart is empty");
+        return;
+    }
+
+    const totalAmount = cart.reduce(
+        (sum, item) => sum + item.price * item.qty,
+        0
+    );
+
+    let handler = PaystackPop.setup({
+        key: 'pk_test_xxxxxxxxxxxxxxxxxxxxx', 
+        email: 'customer@email.com',        
+        amount: totalAmount * 100,           
+        currency: "NGN",
+        ref: 'ATT-' + Math.floor(Math.random() * 1000000000),
+
+      callback: function(response) {
+    alert('Payment successful! Ref: ' + response.reference);
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    orders.push({
+        ref: response.reference,
+        items: cart,
+        total: totalAmount,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    cart = [];
+    localStorage.removeItem("cart");
+
+    displayCartItems();
+    updateCartCount();
+    cartPanel.classList.remove("open");
+},
+
+        onClose: function() {
+            alert('Payment window closed');
+        }
+    });
+
+    handler.openIframe();
+}
+
+</script>
+</body>
+</html>

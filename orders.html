@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; margin:0; padding:0;}
+    .container { max-width: 900px; margin: 80px auto 20px; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.1);}
+    h1 { text-align: center; color: #333; margin-bottom: 20px;}
+    .order { border: 1px solid #ddd; padding: 15px; border-radius: 10px; margin-bottom: 15px; background: #fafafa;}
+    .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;}
+    .order-items { margin-left: 10px; }
+    .order-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .order-item img { width: 50px; height: 50px; object-fit: cover; border-radius: 5px; }
+    .order-item p { margin: 0; font-size: 14px; }
+    .order-total { font-weight: bold; color: rgb(0, 21, 255); }
+    .no-orders { text-align: center; color: #777; font-size: 16px; margin-top: 40px; }
+    .back-btn { display: inline-block; margin-bottom: 20px; padding: 8px 15px; background: rgb(0, 21, 255); color: #fff; border-radius: 8px; text-decoration: none;}
+    .back-btn:hover { background: #ff6b00; }
+  </style>
+</head>
+<body>
+   <div class="container">
+    <a href="user.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Shop</a>
+    <h1>Your Orders</h1>
+    <div id="orders-container"></div>
+  </div>
+ 
+
+
+
+<script>
+ const ordersContainer = document.getElementById('orders-container');
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+    if(orders.length === 0){
+      ordersContainer.innerHTML = '<p class="no-orders">You have no orders yet.</p>';
+    } else {
+      orders.forEach(order => {
+        const orderDiv = document.createElement('div');
+        orderDiv.className = 'order';
+
+        const date = new Date(order.date).toLocaleString();
+        let itemsHTML = '';
+        order.items.forEach(item => {
+          itemsHTML += `
+            <div class="order-item">
+              <img src="${item.img}" alt="${item.name}">
+              <div class="order-items">
+                <p>${item.name}</p>
+                <p>₦${item.price.toLocaleString()} × ${item.qty} = ₦${(item.price * item.qty).toLocaleString()}</p>
+              </div>
+            </div>
+          `;
+        });
+
+        orderDiv.innerHTML = `
+          <div class="order-header">
+            <span>Order Ref: <strong>${order.ref}</strong></span>
+            <span>${date}</span>
+          </div>
+          ${itemsHTML}
+          <p class="order-total">Total: ₦${order.total.toLocaleString()}</p>
+        `;
+
+        ordersContainer.appendChild(orderDiv);
+      });
+    }
+
+
+</script>
+</body>
+</html>

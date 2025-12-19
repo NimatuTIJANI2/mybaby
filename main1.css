@@ -1,0 +1,322 @@
+body{
+    background-color: white;
+    margin:0;
+    padding:0;
+}
+.rapper .part p {
+    margin: 5px 0;      /* Reduce spacing around the <p> */
+    font-size: 14px;    /* Slightly smaller font */
+    line-height: 1.2;   /* Makes lines closer together */
+}
+
+.rapper .rating {
+    display: flex;
+    gap: 2px;           /* Reduce gap between stars */
+    font-size: 12px;    /* Smaller stars */
+    margin: 2px 0;      /* Less vertical spacing */
+}
+
+.rapper .part small {
+    display: block;
+    margin: 2px 0;      /* Reduce spacing for sold count */
+    font-size: 12px;
+    color: #555;
+}
+
+.rapper .part h4 {
+    margin: 2px 0;      /* Reduce spacing for price total if used */
+    font-size: 14px;
+}
+
+.rapper img {
+    height: 150px;      /* Slightly smaller so everything fits better */
+    object-fit: cover;
+    margin-bottom: 3px; /* Reduce spacing below image */
+}
+
+
+.rapper img{
+             width: 100%;
+             height: 270px;
+             object-fit: cover;
+             border-top-left-radius: 20px;
+             border-top-right-radius: 20px;
+ 
+}
+h3{
+    font-size: 18px;
+    color:white;
+}
+.search-box{
+    position: absolute;
+    width: 50%;
+ transform: translate(-50%, -50%);
+ left:50%;
+ top:50%;
+  
+    }
+
+    .search-box input:focus{
+        width:320px;
+        outline:none;
+        border-color:orange;
+        box-shadow: 0 0 12px rgba(255, 165, 0, 0.6);
+        transform: scale(1.03);
+    }
+   .search-box input{
+      width: 100%;
+    padding: 12px 40px 12px 35px; 
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(10px);
+    font-size: 14px;
+    transition: all 0.3s ease;
+    }
+    .search-box label {
+    position: absolute;
+    left: 35px;
+    top: 12px;
+    color: #666;
+    font-size: 14px;
+    pointer-events: none;
+    transition: 0.3s;
+}
+.search-box input:focus + label,
+.search-box input:not(:placeholder-shown) + label {
+    top: -10px;
+    left: 10px;
+    font-size: 12px;
+    color: darkorange;
+    background: white;
+    padding: 0 4px;
+}
+.search-box .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: gray;
+}
+.suggestions{
+        position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none;
+    z-index: 1000;
+}
+
+.suggestions li {
+    padding: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.suggestions li:hover {
+    background: rgba(255,165,0,0.2);
+}
+
+.whole{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 20px;
+    padding: 20px;
+    margin-top: 120px; 
+    margin-bottom: 80px;
+}
+.part p{
+    padding: 8px;
+    line-height: 1.4;
+    font-size: 13px;
+}
+
+.rating span {
+    font-size: 20px;
+    cursor: pointer;
+    color: gray;
+    transition: 0.3s;
+}
+
+.rating span.active,
+.rating span:hover,
+.rating span:hover ~ span {
+    color: gold;
+}
+
+
+.rapper{
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 20px;
+    box-shadow: 0 3px 8px rgba(97, 222, 239, 0.5);
+    background: #fff;
+    overflow: hidden;
+    max-width: 250px;
+    padding-bottom: 10px;
+}
+    
+    .back {
+    background-color: rgb(44, 20, 197);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0 50px;
+    z-index: 1000;
+    box-shadow: 2px 3px 5px rgba(46, 118, 234, 0.5);
+}
+
+.cart-btn{
+    width: 90%;
+    margin:10px auto;
+    display:block;
+    padding: 10px;
+    background-color: rgb(0, 21, 255);
+    border:none;
+    border-radius: 10px;
+    font-size: 14px;
+    color: white;
+    cursor:pointer;
+    transition:0.3s;
+}
+.cart-btn:hover{
+    background-color: darkorange;
+    transform: scale(1.05);
+}
+#cart-count{
+    background: darkorange;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-size: 14px;
+    color: white;
+}
+
+.cart-icon{
+    font-size: 20px;
+    color: white;
+    cursor: pointer;
+}
+
+
+.cart-panel{
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    max-height: 100vh;
+    background: #fff;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+    padding: 20px;
+    transition: transition 0.3s ease;
+    transform:translateX(100%);
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.cart-panel.open{
+    transform: translateX(0);
+}
+
+.cart-item{
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item img{
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+.remove-btn{
+    background: #ff4d4d;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.cart-item div {
+    flex: 1;
+}
+
+.cart-item h4 {
+    margin: 5px 0 0 0;
+}
+.close-btn{
+    width: 100%;
+    padding: 10px;
+    background: darkorange;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.foot{
+    position: fixed;
+    bottom: 0;
+    left:0;
+    width:100%;
+    height:65px;
+    background-color: rgb(44, 20, 197);
+    display:flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 1500;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+}
+.nav-item{
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+}
+
+.nav-item i{
+    font-size: 20px;
+}
+
+.nav-item span{
+    font-size: 11px;
+}
+
+.nav-item:hover{
+    color: darkorange;
+}
+
+.cart-icon span{
+    position: absolute;
+    top: 5px;
+    right: -5px;
+    background: darkorange;
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+
+
+
+ 
